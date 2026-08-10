@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology — DeepScan AI</title>
+  <meta name="description" content="Learn how DeepScan AI detects deepfake videos using AI and computer vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="bg-scene">
+  <div class="grid-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L4 8v8c0 7.18 5.16 13.9 12 15.5C22.84 29.9 28 23.18 28 16V8L16 2z" fill="url(#sg-t)"/>
+        <path d="M11 16l3.5 3.5L21 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="sg-t" x1="4" y1="2" x2="28" y2="31.5" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+      </svg>
+      <span class="logo-text">DeepScan <span>AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="model.html">Model</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="../index.html" class="nav-cta">Analyze Video</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="technology.html">Technology</a></li>
+    <li><a href="model.html">Model</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="../index.html">Analyze Video →</a></li>
+  </ul>
+</div>
+
+<div id="app" style="position:relative;z-index:1">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag tag-cyan" style="margin-bottom:16px">How It Works</div>
+      <h1>The <span class="text-gradient">Technology</span></h1>
+      <p>DeepScan AI uses a combination of deep learning and computer vision to analyze videos and detect signs of manipulation.</p>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+
+      <div class="page-section">
+        <h2>What Happens When You Upload a Video?</h2>
+        <p>
+          When you upload a video, DeepScan AI doesn't just look at one frame — it samples multiple frames
+          from across the entire video, finds faces in each frame, and runs five different checks on them.
+          Each check looks for a different type of manipulation. The results are combined into a single
+          score that determines whether the video is REAL or FAKE.
+        </p>
+        <p>
+          The whole process takes between 10 and 40 seconds depending on video length and how many frames
+          you choose to analyze.
+        </p>
+      </div>
+
+      <div class="page-section">
+        <h2>Step 1 — Frame Sampling</h2>
+        <p>
+          A video is made up of hundreds or thousands of individual images (frames). Analyzing every single
+          frame would take too long, so DeepScan AI picks a set number of frames spread evenly from the
+          beginning to the end of the video. You can choose how many frames to analyze — more frames means
+          higher accuracy but takes longer.
+        </p>
+      </div>
+
+      <div class="page-section">
+        <h2>Step 2 — Face Detection</h2>
+        <p>
+          In each sampled frame, the system automatically finds and crops the face region. This is important
+          because deepfake manipulation almost always targets the face. By focusing on the face, the analysis
+          is more precise and less affected by background noise. If no face is found in a frame, the center
+          of the image is used instead.
+        </p>
+      </div>
+
+      <div class="page-section">
+        <h2>Step 3 — Five Detection Checks</h2>
+        <p>Five independent checks run on the face crops. Each one looks for a different sign of manipulation.</p>
+        <div class="tech-grid">
+          <div class="glass-card tech-item">
+            <h4>🧠 AI Feature Consistency</h4>
+            <p>A deep learning model analyzes each face and creates a unique "fingerprint" for it. In real videos, these fingerprints are very similar from frame to frame. In deepfakes, they jump around erratically because the AI regenerates the face each time.</p>
+          </div>
+          <div class="glass-card tech-item">
+            <h4>🔬 Sharpness Consistency</h4>
+            <p>Real videos have consistently sharp faces throughout. Deepfake generators sometimes produce blurry frames mixed with sharp ones. This check measures how much the sharpness varies across frames.</p>
+          </div>
+          <div class="glass-card tech-item">
+            <h4>✂️ Face Boundary Check</h4>
+            <p>When a face is swapped onto a different body, there's often a visible "seam" at the edge where the face meets the neck and background. This check looks for unusually sharp edges at the face boundary — a telltale sign of face-swap deepfakes.</p>
+          </div>
+          <div class="glass-card tech-item">
+            <h4>🎨 Color Matching</h4>
+            <p>In a real video, the face and background are lit by the same light source, so their colors match naturally. In a deepfake, the face is often taken from a different video with different lighting, causing a color mismatch between the face and the rest of the scene.</p>
+          </div>
+          <div class="glass-card tech-item">
+            <h4>📈 Motion Smoothness</h4>
+            <p>Real faces move smoothly and naturally between frames. Deepfake generators can produce subtle flickering or unnatural jumps in the face region. This check measures how smoothly the face changes from one frame to the next.</p>
+          </div>
+          <div class="glass-card tech-item">
+            <h4>⚖️ Combined Score</h4>
+            <p>The five checks are combined into a single suspicion score. The AI feature check carries the most weight (45%) since it's the most reliable. If the total score crosses a threshold, the video is flagged as FAKE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-section">
+        <h2>Step 4 — Verdict</h2>
+        <p>
+          After all five checks are complete, the scores are combined into a final suspicion index from 0 to 100.
+          A score below 38 means the video shows no significant signs of manipulation — verdict: <strong>REAL</strong>.
+          A score of 38 or above means multiple manipulation signals were detected — verdict: <strong>FAKE</strong>.
+        </p>
+        <p>
+          The confidence percentage tells you how certain the system is. A high confidence REAL result means
+          the video passed all checks comfortably. A high confidence FAKE result means multiple strong signals
+          were detected.
+        </p>
+      </div>
+
+      <div class="page-section">
+        <h2>Important to Know</h2>
+        <p>
+          DeepScan AI is a detection tool, not a definitive judge. It works best on face-swap deepfakes —
+          videos where someone's face has been replaced with another person's. It may be less effective on
+          very short clips, very low quality videos, or highly sophisticated AI-generated content where
+          manipulation artifacts are minimal.
+        </p>
+        <p>
+          Always treat results as one piece of evidence, not a final verdict.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="../index.html" class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L4 8v8c0 7.18 5.16 13.9 12 15.5C22.84 29.9 28 23.18 28 16V8L16 2z" fill="url(#fg-t)"/>
+          <path d="M11 16l3.5 3.5L21 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="fg-t" x1="4" y1="2" x2="28" y2="31.5" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+        </svg>
+        DeepScan AI
+      </a>
+      <div class="footer-links">
+        <a href="technology.html">Technology</a>
+        <a href="model.html">Model</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="footer-copy">© 2025 DeepScan AI. All rights reserved.</div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+  const hb = document.getElementById('hamburger');
+  const mm = document.getElementById('mobileMenu');
+  hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+</script>
+</body>
+</html>

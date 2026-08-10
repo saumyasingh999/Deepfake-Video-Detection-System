@@ -1,0 +1,15 @@
+{
+  "name": "deepfake-detection-system",
+  "version": "1.0.0",
+  "description": "Root package to run all services concurrently",
+  "scripts": {
+    "predev": "powershell -Command \"Stop-Process -Id (Get-NetTCPConnection -LocalPort 3000,3001,8000,8080 -ErrorAction SilentlyContinue).OwningProcess -Force -ErrorAction SilentlyContinue; Write-Host 'Ports cleared!'\"",
+    "dev": "npx concurrently -c \"green,yellow,blue\" -n \"PYTHON,NODE,FRONTEND\" \"npm run dev:python\" \"npm run dev:node\" \"npm run dev:frontend\"",
+    "dev:python": "cd backend && call venv\\Scripts\\activate && pip install -r requirements.txt && set PORT=8000 && python main.py",
+    "dev:node": "cd node-backend && npm install && set PORT=3001 && npm run dev",
+    "dev:frontend": "cd frontend && npx http-server -p 3000 -c-1 --cors"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
